@@ -1,0 +1,63 @@
+{
+  "name": "@local/game-study-room",
+  "version": "1.0.1",
+  "private": true,
+  "description": "游戏研习室：主修游戏行业研究与 AI+游戏前沿、兼顾策划/运营/美术岗位基础的中文教材阅读插件。",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "plugin.json",
+    "config.js",
+    "index.html",
+    "app.js",
+    "manifest.webmanifest",
+    "sw.js",
+    "build-id.txt",
+    "icons",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "web",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "release": "node scripts/package-release.mjs",
+    "test": "node tests/run-content-tests.mjs && node tests/run-knowledge-tests.mjs && node tests/run-browser-tests.mjs && node tests/run-singlefile-tests.mjs && node tests/run-release-tests.mjs",
+    "test:release": "node tests/run-release-tests.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.55.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "game-study-room",
+  "version": "1.0.1",
+  "description": "游戏研习室：面向游戏行业研究与 AI+游戏 前沿的中文教材阅读插件。离线可读 4 门课、12 章教材、12 幅原创图解、65 个术语和 30 项来源；DeepSeek Harness 原生版支持手动更新首页前沿快照。",
+  "author": {
+    "name": "游戏研习室 contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "游戏行业研究",
+    "AI+游戏",
+    "中文教材",
+    "离线阅读",
+    "deepseek-harness"
+  ],
+  "extensions": {
+    "org.game-study-room": {
+      "displayName": "游戏研习室",
+      "displayNameEn": "Game Study Room",
+      "entry": {
+        "web": "./index.html",
+        "deepseekHarness": {
+          "packageManifest": "./package.json",
+          "host": "./index.js",
+          "client": "./client.js",
+          "patch": "./cordis.patch.yml"
+        }
+      },
+      "config": {
+        "file": "./config.js",
+        "global": "GAME_STUDY_ROOM_CONFIG",
+        "required": [],
+        "optional": [
+          {
+            "name": "updateApiUrl",
+            "type": "string",
+            "default": "",
+            "description": "独立网页版可选的手动更新接口地址；留空时完全离线。支持 https 或同源 http(s) 地址。"
+          },
+          {
+            "name": "updateApiKey",
+            "type": "string",
+            "default": "",
+            "description": "可选 Bearer 凭据；浏览器会将它发送到 updateApiUrl，不能填写真实私钥。"
+          }
+        ]
+      },
+      "nativeRuntime": "deepseek-harness",
+      "otherPlatforms": {
+        "kimi": "使用根目录静态网页版；发行包未提供 Kimi 原生插件适配器。",
+        "doubao": "使用根目录静态网页版；发行包未提供豆包原生插件适配器。",
+        "workbuddy": "使用根目录静态网页版；发行包未提供 Work Buddy 原生插件适配器。"
+      }
+    }
+  }
+}

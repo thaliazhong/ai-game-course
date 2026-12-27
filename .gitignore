@@ -1,0 +1,7 @@
+node_modules/
+.tmp/
+.research/
+dist/
+tests/screenshots/
+tests/results/
+*.log

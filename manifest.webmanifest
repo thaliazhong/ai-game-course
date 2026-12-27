@@ -1,0 +1,34 @@
+{
+  "name": "游戏研习室 · 中文游戏行业入门教材",
+  "short_name": "游戏研习室",
+  "description": "面向游戏行业研究与 AI+游戏 前沿的中文教材：游戏行业研究主修方向、策划/运营/美术岗位基础、12 章完整教材、原创图解与已核验的原始资料。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F7F5EF",
+  "theme_color": "#F7F5EF",
+  "categories": ["education", "books"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
